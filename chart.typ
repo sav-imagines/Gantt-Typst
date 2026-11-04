@@ -22,7 +22,7 @@
     place(center + horizon, line(angle: 90deg, length: 50% * cell_height, stroke: black + width / 2))
     place(center + horizon, line(start: (50%, 0%), end: (100% + 1pt, 0%), stroke: (paint: black, thickness: width)))
   }
-  let middle = place(horizon, line(length: 100%, stroke: (paint: black, thickness: width)))
+  let middle = place(horizon, line(length: 100%, stroke: black + width))
   let right_end = {
     place(center + horizon, line(
       angle: 90deg,
@@ -36,14 +36,11 @@
     align(right + horizon, row.at(0)),
     range(minX, row.at(1)).map(_ => empty_cell),
     left_end,
-    if (row.at(2) - row.at(1) - 1 > 0) {
-      (
-        grid.cell(colspan: row.at(2) - row.at(1) - 1, middle),
-      )
+    if (calc.abs(row.at(2) - row.at(1)) > 1) {
+      grid.cell(colspan: calc.abs(row.at(2) - row.at(1)) - 1, middle)
+    } else {
+      ()
     },
-    // else {
-    //   place(center + horizon, line(start: (0%, 0%), end: (100%, 0%), stroke: (paint: black, thickness: width)))
-    // },
     right_end,
     range(row.at(2) + 1, maxX + 1).map(_ => empty_cell),
   ))
@@ -55,8 +52,8 @@
   grid(
     inset: 0em,
     fill: none,
-    rows: range(data.len()).map(_ => cell_height) + (cell_height / 2, cell_height / 2),
-    columns: (auto,) + range(minX, maxX + 1).map(_ => 1fr),
+    rows: range(data.len()).map(_ => cell_height) + (.5em, 1.5em),
+    columns: (2fr,) + range(minX, maxX + 1).map(_ => 1fr),
     ..(
       contents.flatten()
         + (empty_cell,)
@@ -71,6 +68,4 @@
   )
 }
 
-#graph("data.csv")
-#graph("data2.csv")
-#graph("data3.csv")
+#graph("example-data.csv")
